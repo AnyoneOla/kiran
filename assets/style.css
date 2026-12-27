@@ -98,3 +98,20 @@ footer .logo{color:var(--black)}footer .logo i{box-shadow:0 0 0 2px var(--black)
   .solid section{padding-top:64px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none;transition:none}body.dancing .disco{animation:none}}
+
+.talk{color:var(--amber);font-weight:600}.talk-m{display:none}
+.can,.learn{list-style:none;margin:20px 0}
+.can li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.can b{font-weight:650}.can span{color:var(--mute)}
+.senses .note{margin:14px 0 0}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.learn li{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.35;background:rgba(17,18,22,.6)}
+.learn b{font-weight:600}
+@media(max-width:859px){
+  .talk-m{display:block;color:var(--amber)}
+  .can{margin:10px 0}.can li{grid-template-columns:76px 1fr;padding:7px 0;font-size:13px;line-height:1.4}
+  .senses h2 br,.build h2 br{display:none}.senses h2,.build h2{font-size:27px}.senses .num,.build .num{margin-bottom:6px}
+  .senses .note{display:none}
+  .learn{margin:8px 0;gap:6px}.learn li{padding:8px 10px;font-size:12px}
+  .build .copy>p:not(.note){display:none}.build .btn.big{font-size:14px;padding:11px 16px}
+}

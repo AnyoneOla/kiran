@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiran — a curious little robot for your desk</title>
-<meta name="description" content="Kiran is a 3D-printed desk robot with one eye, two antennas and a head that moves on six rods. In development.">
-<meta property="og:title" content="Kiran — a curious little robot for your desk">
+<title>Kiran — the desk robot that listens, looks and talks back</title>
+<meta name="description" content="Kiran is a 3D-printed desk robot designed to hear you, look at you and answer aloud. Buy it or build it and learn robotics. In development.">
+<meta property="og:title" content="Kiran — the desk robot that listens, looks and talks back">
 <meta property="og:image" content="assets/poster.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23121317'/><circle cx='16' cy='16' r='7' fill='%2347b7e8'/><circle cx='19' cy='13' r='2.5' fill='white'/></svg>">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,36 +19,48 @@
 
 <header>
   <a class="logo" href="#top"><i></i>kiran</a>
-  <nav><a href="#meet">Meet</a><a href="#moods-s">Moods</a><a href="#inside">Inside</a><a href="#finish">Finishes</a></nav>
-  <div class="hr"><button id="sound" class="ghost" aria-pressed="false">Sound off</button><a class="btn" href="#reserve">Reserve</a></div>
+  <nav><a href="#meet">Meet</a><a href="#moods-s">Moods</a><a href="#build">Build it</a><a href="#finish">Finishes</a><a class="talk" href="talk/">Talk to Kiran</a></nav>
+  <div class="hr"><a class="ghost talk-m" href="talk/">Talk</a><button id="sound" class="ghost" aria-pressed="false">Sound off</button><a class="btn" href="#reserve">Reserve</a></div>
 </header>
 
 <main id="top">
 <section class="hero" data-shot="hero">
   <div class="copy">
     <p class="pill"><b></b>In development · not on sale yet</p>
-    <h1>It looks up<br>when you do.</h1>
-    <p class="lead">Kiran is a small desk robot with one eye, two antennas and a lot of questions. Move your pointer and watch it follow. Drag to spin it round.</p>
-    <div class="row"><a class="btn big" href="#reserve">Reserve yours</a><a class="btn big line" href="#meet">Meet Kiran ↓</a></div>
+    <h1>Say hello.<br>It looks up.</h1>
+    <p class="lead">Kiran is a desk robot designed to hear you, see you and answer out loud. Move your pointer and watch it follow you. Drag to spin it round.</p>
+    <div class="row"><a class="btn big" href="#reserve">Reserve yours</a><a class="btn big line" href="talk/">Talk to Kiran →</a></div>
   </div>
 </section>
 
 <section id="meet" class="beat left" data-shot="eye"><div class="copy rise">
   <span class="num">One eye</span>
-  <h2>A single lens,<br>a whole face.</h2>
-  <p>The camera sits dead centre. With no screen and no eyelids, a tilt of the head does the talking, so it reads as curious and a little clueless. That is the point.</p>
+  <h2>One eye.<br>Full of life.</h2>
+  <p>A single camera lens sits at the centre of a calm, clean face. No screen needed: one tilt of the head says “tell me more”.</p>
 </div></section>
 
-<section class="beat right" data-shot="rods"><div class="copy rise">
+<section id="senses" class="beat right senses" data-shot="senses"><div class="copy rise">
+  <span class="num">Hears · Sees · Speaks</span>
+  <h2>Talk to it. <br>It talks back.</h2>
+  <ul class="can">
+    <li><b>Listening</b><span>Say the wake word and ask away. The mic picks up your question.</span></li>
+    <li><b>Vision</b><span>The camera finds your face, and Kiran turns to look at you.</span></li>
+    <li><b>Voice</b><span>An AI model thinks it through and Kiran answers aloud, with head, antennas and lights.</span></li>
+  </ul>
+  <a class="btn big" href="talk/">Try a conversation →</a>
+  <p class="note">Designed and written; now being built and tested.</p>
+</div></section>
+
+<section class="beat left" data-shot="rods"><div class="copy rise">
   <span class="num">Six rods</span>
-  <h2>A head that<br>really moves.</h2>
-  <p>Six printed rods, each driven by its own servo, let the head nod, lean, turn and rise. The body turns on a printed gear pair underneath.</p>
+  <h2>Moves that<br>feel alive.</h2>
+  <p>Six printed rods, each driven by its own servo, let the head nod, lean, turn and rise. The whole body swivels on printed gears underneath.</p>
 </div></section>
 
-<section class="beat left" data-shot="ears"><div class="copy rise">
+<section class="beat right" data-shot="ears"><div class="copy rise">
   <span class="num">Two antennas</span>
-  <h2>Its mood,<br>on the outside.</h2>
-  <p>Up means interested. Back means sulking. One each way means you have lost it completely. You can read Kiran from across the room.</p>
+  <h2>Feelings you<br>can see.</h2>
+  <p>Two antennas perk up, sweep back or tilt apart. You can read Kiran’s mood from across the room.</p>
 </div></section>
 
 <section id="moods-s" class="moods" data-shot="moods">
@@ -56,15 +68,15 @@
   <div id="moods" class="chips copy" role="group" aria-label="Moods">
     <button data-mood="relax" aria-pressed="true">Relaxed</button><button data-mood="curious" aria-pressed="false">Curious</button>
     <button data-mood="happy" aria-pressed="false">Happy</button><button data-mood="surprised" aria-pressed="false">Surprised</button>
-    <button data-mood="confused" aria-pressed="false">Confused</button><button data-mood="proud" aria-pressed="false">Proud</button>
-    <button data-mood="sleepy" aria-pressed="false">Sleepy</button><button data-mood="sad" aria-pressed="false">Sad</button>
+    <button data-mood="confused" aria-pressed="false">Thinking</button><button data-mood="proud" aria-pressed="false">Proud</button>
+    <button data-mood="sleepy" aria-pressed="false">Sleepy</button><button data-mood="sad" aria-pressed="false">Shy</button>
   </div>
 </section>
 
 <section class="beat left dance" data-shot="dance"><div class="copy rise">
   <span class="num">Dance mode</span>
   <h2>Yes, it<br>dances.</h2>
-  <p>Head, antennas and body, on the beat of its own little pop tune. Not useful in any way. You will run it in every break.</p>
+  <p>Head, antennas, body and lights move to its own original pop tune. The best break your desk will ever give you.</p>
   <button id="dance" class="btn big">Make Kiran dance</button>
 </div></section>
 
@@ -74,9 +86,22 @@
   <ul class="mob"><li>Head shell, eye and antennas</li><li>Six rods and head platform</li><li>Body shell with speaker grille</li><li>Servos and Raspberry Pi</li><li>Dark base</li></ul>
 </div></div></section>
 
+<section id="build" class="beat left build" data-shot="build"><div class="copy rise">
+  <span class="num">Buy it or build it</span>
+  <h2>Own a robot. <br>Or make one.</h2>
+  <p>Build Kiran yourself and every part teaches you something real.</p>
+  <ul class="learn">
+    <li><b>3D design and printing</b></li><li><b>Servos and motion maths</b></li>
+    <li><b>Raspberry Pi and Python</b></li><li><b>Voice AI and camera vision</b></li>
+  </ul>
+  <p>Then change how it moves, what it says and how it behaves. It is your robot to experiment on.</p>
+  <div class="row"><a class="btn big" href="#reserve">I want one ready-made</a><button id="buildBtn" class="btn big line">I want to build it</button></div>
+  <p id="buildNote" class="note" role="status"></p>
+</div></section>
+
 <section id="finish" class="beat right" data-shot="finish"><div class="copy rise">
   <span class="num">Finishes</span>
-  <h2>Make it <br>yours.</h2>
+  <h2>Make it <br>truly yours.</h2>
   <p>Shell and strip are painted by hand. Eye and rim are colour LEDs.</p>
   <div class="paint"><h3>Shell</h3><div class="swatches" data-kind="shell"><button data-name="Chalk" data-color="#efebe4" aria-pressed="true">Chalk</button><button data-name="Clay" data-color="#c4674a" aria-pressed="false">Clay</button><button data-name="Sage" data-color="#8ea391" aria-pressed="false">Sage</button><button data-name="Cobalt" data-color="#3556a8" aria-pressed="false">Cobalt</button><button data-name="Graphite" data-color="#4a4e57" aria-pressed="false">Graphite</button></div></div>
   <div class="paint"><h3>Strip</h3><div class="swatches" data-kind="accent"><button data-name="Amber" data-color="#e9a13b" aria-pressed="true">Amber</button><button data-name="Coral" data-color="#ff5a48" aria-pressed="false">Coral</button><button data-name="Mint" data-color="#3fe0a5" aria-pressed="false">Mint</button><button data-name="Sky" data-color="#3bbcff" aria-pressed="false">Sky</button><button data-name="Violet" data-color="#9b6bff" aria-pressed="false">Violet</button></div></div>
@@ -86,8 +111,8 @@
 </div></section>
 
 <section id="reserve" class="beat left reserve" data-shot="reserve"><div class="copy rise">
-  <h2>Save it a spot<br>on your desk.</h2>
-  <p>Kiran is still being built and tested. Reserving tells us you want one. It costs nothing and is not an order.</p>
+  <h2>Give your desk<br>some company.</h2>
+  <p>Be among the first. Reserving costs nothing, is not an order, and tells us you want one.</p>
   <p class="picked">Your pick: <span data-pick>Chalk shell, Amber strip, Amber eye, Amber rim</span></p>
   <button id="reserveBtn" class="btn big">Reserve a Kiran</button>
   <p id="reserveNote" class="note" role="status">Price and delivery date will be announced with the first batch.</p>
@@ -95,25 +120,27 @@
 
 <div class="solid">
   <section class="specs">
-    <h2>The plain facts</h2>
+    <h2>What’s inside</h2>
     <p class="sub">Design targets. They have not yet been measured on a finished robot.</p>
     <dl>
       <div><dt>Height</dt><dd>about 317 mm<small>without antennas</small></dd></div>
       <div><dt>Base</dt><dd>226 mm<small>across</small></dd></div>
       <div><dt>Head</dt><dd>6-rod platform<small>nod, lean, turn, lift</small></dd></div>
       <div><dt>Body</dt><dd>turns on a gear<small>printed gear pair</small></dd></div>
-      <div><dt>Brain</dt><dd>Raspberry Pi 3B+<small>speech and language model support</small></dd></div>
-      <div><dt>Senses</dt><dd>Camera and mic<small>plus a speaker to answer</small></dd></div>
+      <div><dt>Brain</dt><dd>Raspberry Pi 3B+<small>Python, open to your changes</small></dd></div>
+      <div><dt>Senses</dt><dd>Camera and mic<small>and a speaker to answer you</small></dd></div>
     </dl>
   </section>
   <section class="faq">
     <h2>Before you ask</h2>
-    <details><summary>Can I buy one today?</summary><p>No. Kiran is in development. You can reserve a place, at no cost and with no commitment.</p></details>
-    <details><summary>Does it need the internet?</summary><p>Plan on it for conversation, which relies on speech and language model services.</p></details>
-    <details><summary>Is the camera always watching?</summary><p>The software is still being written. How the camera and mic are used will be published before anything ships.</p></details>
-    <details><summary>What does the 3D model on this page show?</summary><p>The current design. The movements you see are animated, not filmed from a finished robot.</p></details>
+    <details><summary>Can I buy one today?</summary><p>Not yet. Kiran is in development. You can reserve a place, at no cost and with no commitment.</p></details>
+    <details><summary>Can I build it myself?</summary><p>That is the idea behind the design: printed parts, hobby electronics and Python. Press “I want to build it” to tell us you are interested.</p></details>
+    <details><summary>Do I need to know robotics?</summary><p>You can learn as you go. Expect to 3D print, solder a few wires and run commands on a Raspberry Pi.</p></details>
+    <details><summary>Does it need the internet?</summary><p>Yes, for conversation. Kiran uses online speech and AI services, set up with your own account key.</p></details>
+    <details><summary>Is the camera always watching?</summary><p>It is designed to find faces on the robot itself without recording them, and you can turn it off in the settings. This still has to be tested on a finished robot.</p></details>
+    <details><summary>Is this a real robot?</summary><p>It is a real design, still being built. The 3D model and movements here are animations, not film of a finished robot.</p></details>
   </section>
-  <footer><span class="logo"><i></i>kiran</span><p>A curious little desk robot, designed in India.</p></footer>
+  <footer><span class="logo"><i></i>kiran</span><p>A desk robot that listens, looks and talks back. Designed in India.</p></footer>
 </div>
 </main>
 

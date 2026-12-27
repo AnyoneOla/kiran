@@ -27,4 +27,5 @@ Make a Google Form or Tally form and paste its link into `assets/config.js`.
 ## Edit
 - Text: `index.html`
 - Colours and layout: `assets/style.css`
+- Talk to Kiran page: `talk/index.html` and `src/talk.js`; recorded replies are in `talk/voice/`
 - 3D, camera angles, moods, dance: `src/`, then run `npm install && npm run build`

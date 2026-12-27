@@ -19,14 +19,14 @@ const snd = $('#sound');
 snd.onclick = () => { setSound(!soundOn()); snd.setAttribute('aria-pressed', soundOn()); snd.textContent = soundOn() ? 'Sound on' : 'Sound off'; beep('curious'); };
 
 const LINES = {
-  relax: 'Settled. Breathing quietly beside your keyboard.',
-  curious: 'Head cocked, one antenna up. “What’s that?”',
-  happy: 'Chin up, lights on, antennas wide.',
-  sad: 'Head down, antennas all the way back.',
-  surprised: 'Straight up, antennas to attention.',
-  confused: 'A sideways tilt. It did not get that at all.',
-  sleepy: 'Drooping. Somebody stayed up too late.',
-  proud: 'Nose in the air. It thinks that went well.',
+  relax: 'Calm company beside your keyboard.',
+  curious: 'Head tilted, one antenna up. “Tell me more.”',
+  happy: 'Chin up, lights on. It’s glad you’re here.',
+  sad: 'A gentle bow, antennas back. A quiet little moment.',
+  surprised: 'Wow! Straight up, antennas to attention.',
+  confused: 'A thoughtful tilt while it works out an answer.',
+  sleepy: 'Winding down after a long day with you.',
+  proud: 'Head held high. Nailed it!',
 };
 function setMood(m) {
   state.mood = m; state.moodAt = performance.now() / 1000; stopDance();
@@ -64,6 +64,10 @@ $$('.swatches button').forEach(b => {
   };
 });
 const url = (window.KIRAN && window.KIRAN.reserveUrl) || '';
+$('#buildBtn').onclick = () => {
+  if (!url) { $('#buildNote').textContent = 'Sign-ups are not open yet. Please check back soon.'; return; }
+  const u = new URL(url); u.searchParams.set('interest', 'build'); window.open(u, '_blank', 'noopener');
+};
 $('#reserveBtn').onclick = () => {
   if (url) {
     const u = new URL(url, location.href);
@@ -107,8 +111,10 @@ function start() {
   const SHOTS = {
     hero:   { az: -18, el: 8,  d: 17.5, y: 2.9, x: .2,  s: .02, ex: 0, my: 0.21, md: 1.12 },
     eye:    { az: 8,   el: 3,  d: 11.5, y: 3.6, x: .22, s: 0,   ex: 0, my: 0.19, md: 1.12 },
-    rods:   { az: -36, el: 14, d: 16.5, y: 3.0, x: -.2,s: 0,   ex: 0, my: 0.19, md: 1.05 },
-    ears:   { az: 24,  el: 6,  d: 15.5, y: 3.8, x: .22, s: 0,   ex: 0, my: 0.19, md: 1.1 },
+    rods:   { az: -36, el: 14, d: 16.5, y: 3.0, x: .2, s: 0,   ex: 0, my: 0.19, md: 1.05 },
+    ears:   { az: 24,  el: 6,  d: 15.5, y: 3.8, x: -.22, s: 0,   ex: 0, my: 0.19, md: 1.1 },
+    senses: { az: 16,  el: 6,  d: 16,   y: 3.2, x: -.21,s: 0,   ex: 0, my: 0.27, md: 1.35 },
+    build:  { az: -30, el: 14, d: 27,   y: 4.6, x: .2,  s: 0,   ex: .35,my: 0.25, md: 1.08 },
     moods:  { az: 0,   el: 7,  d: 26,   y: 2.9, x: 0,   s: -.01,ex: 0, my: 0.02, md: 0.9 },
     dance:  { az: 0,   el: 10, d: 18,   y: 3.0, x: .2,  s: 0,   ex: 0, my: 0.19, md: 1.12 },
     inside: { az: -34, el: 12, d: 41,   y: 7.3, x: .12, s: 0,   ex: 1, my: 0.2, md: 1.12 },
@@ -184,6 +190,7 @@ function start() {
       const age = now - state.moodAt;
       if (state.mood === 'happy' && age < 3) { t.antr += 12 * Math.sin(age * 6.3); t.antl += 12 * Math.sin(age * 6.3); t.roll += 3 * Math.sin(age * 3.1); }
     } else if (section === 'eye') t = { ...MOODS.curious, body: 0 };
+    else if (section === 'senses') t = { ...(now % 7 < 2.6 ? MOODS.curious : MOODS.happy), body: 0 };
     else if (section === 'ears') { t = { ...MOODS.relax, body: 0, antr: 45 + 45 * Math.sin(now * 1.7), antl: 45 + 45 * Math.sin(now * 1.7 + 2) }; }
     else if (section === 'rods') { t = { ...MOODS.relax, body: 0, pitch: 9 * Math.sin(now * 1.1), roll: 11 * Math.sin(now * .8), lift: 5 + 6 * Math.sin(now * 1.4), glow: .12 }; }
     else if (section === 'reserve') t = { ...MOODS.happy, body: 0, glow: .6 };
