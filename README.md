@@ -19,7 +19,7 @@ The dev server rebuilds `assets/app.js` when source files change. To create the 
    ```
 3. On GitHub: Settings → Pages → Source "Deploy from a branch" → `main`, folder `/ (root)`.
 
-Publishing also makes the 3D shape in `src/model.json` and `assets/app.js` public.
+Publishing also makes the 3D shape in `assets/model.js` and `assets/app.js` public.
 
 ## Turn on reservations
 Make a Google Form or Tally form and paste its link into `assets/config.js`.

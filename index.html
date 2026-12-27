@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kiran — the desk robot that listens, looks and talks back</title>
 <meta name="description" content="Kiran is a 3D-printed desk robot designed to hear you, look at you and answer aloud. Buy it or build it and learn robotics. In development.">
 <meta property="og:title" content="Kiran — the desk robot that listens, looks and talks back">
@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="loading">
 <div class="backdrop" aria-hidden="true"><i data-for="relax"></i><i data-for="happy"></i><i data-for="curious"></i><i data-for="surprised"></i><i data-for="confused"></i><i data-for="proud"></i><i data-for="sleepy"></i><i data-for="sad"></i><i class="disco"></i><i class="disco"></i></div>
 <div class="word" aria-hidden="true">kiran</div>
 <canvas id="stage" aria-label="3D model of the Kiran desk robot"></canvas>
@@ -27,7 +27,7 @@
 <section class="hero" data-shot="hero">
   <div class="copy">
     <p class="pill"><b></b>In development · not on sale yet</p>
-    <h1>Say hello.<br>It looks up.</h1>
+    <h1>Say hello. <br>It looks up.</h1>
     <p class="lead">Kiran is a desk robot designed to hear you, see you and answer out loud. Move your pointer and watch it follow you. Drag to spin it round.</p>
     <div class="row"><a class="btn big" href="#reserve">Reserve yours</a><a class="btn big line" href="talk/">Talk to Kiran →</a></div>
   </div>
@@ -35,7 +35,7 @@
 
 <section id="meet" class="beat left" data-shot="eye"><div class="copy rise">
   <span class="num">One eye</span>
-  <h2>One eye.<br>Full of life.</h2>
+  <h2>One eye. <br>Full of life.</h2>
   <p>A single camera lens sits at the centre of a calm, clean face. No screen needed: one tilt of the head says “tell me more”.</p>
 </div></section>
 
@@ -53,13 +53,13 @@
 
 <section class="beat left" data-shot="rods"><div class="copy rise">
   <span class="num">Six rods</span>
-  <h2>Moves that<br>feel alive.</h2>
+  <h2>Moves that <br>feel alive.</h2>
   <p>Six printed rods, each driven by its own servo, let the head nod, lean, turn and rise. The whole body swivels on printed gears underneath.</p>
 </div></section>
 
 <section class="beat right" data-shot="ears"><div class="copy rise">
   <span class="num">Two antennas</span>
-  <h2>Feelings you<br>can see.</h2>
+  <h2>Feelings you <br>can see.</h2>
   <p>Two antennas perk up, sweep back or tilt apart. You can read Kiran’s mood from across the room.</p>
 </div></section>
 
@@ -75,7 +75,7 @@
 
 <section class="beat left dance" data-shot="dance"><div class="copy rise">
   <span class="num">Dance mode</span>
-  <h2>Yes, it<br>dances.</h2>
+  <h2>Yes, it <br>dances.</h2>
   <p>Head, antennas, body and lights move to its own original pop tune. The best break your desk will ever give you.</p>
   <button id="dance" class="btn big">Make Kiran dance</button>
 </div></section>
@@ -111,7 +111,7 @@
 </div></section>
 
 <section id="reserve" class="beat left reserve" data-shot="reserve"><div class="copy rise">
-  <h2>Give your desk<br>some company.</h2>
+  <h2>Give your desk <br>some company.</h2>
   <p>Be among the first. Reserving costs nothing, is not an order, and tells us you want one.</p>
   <p class="picked">Your pick: <span data-pick>Chalk shell, Amber strip, Amber eye, Amber rim</span></p>
   <button id="reserveBtn" class="btn big">Reserve a Kiran</button>
@@ -150,7 +150,8 @@
 <span class="tag" data-at="body" data-dx="150">Body shell and speaker grille</span>
 <span class="tag" data-at="base">Base</span>
 
-<script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/config.js" defer></script>
+<script src="assets/model.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

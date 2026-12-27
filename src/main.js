@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildRobot, materials } from './robot.js';
+import { buildKiran, makeStudio, NEUTRAL, savedFinish, saveFinish } from './kiran.js';
 import { MOODS, DANCE, setSound, soundOn, beep, startSong, stopSong, songBeat } from './motion.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -47,22 +46,21 @@ danceBtn.onclick = () => {
 };
 
 /* finishes and reservation */
-const pick = { shell: 'Chalk', accent: 'Amber', eye: 'Amber', rim: 'Amber' };
+const pick = savedFinish();
 const summary = () => `${pick.shell} shell, ${pick.accent} strip, ${pick.eye} eye, ${pick.rim} rim`;
-let paintRim = () => {};
+let paint = () => {};
+const showPick = () => {
+  $$('.swatches button').forEach(b => b.setAttribute('aria-pressed', pick[b.parentElement.dataset.kind] === b.dataset.name));
+  $$('[data-pick]').forEach(e => e.textContent = summary());
+};
 $$('.swatches button').forEach(b => {
   b.style.setProperty('--c', b.dataset.color);
   b.onclick = () => {
-    const k = b.parentElement.dataset.kind, c = b.dataset.color;
-    $$('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
-    pick[k] = b.dataset.name;
-    if (k === 'shell') materials.shell.color.set(c);
-    if (k === 'accent') { materials.accent.color.set(c); materials.accent.emissive.set(c); }
-    if (k === 'eye') { materials.glow.color.set(c); materials.eye.emissive.set(c); }
-    if (k === 'rim') { materials.rim.emissive.set(c); materials.lip.color.set(c); paintRim(c); }
-    $$('[data-pick]').forEach(e => e.textContent = summary());
+    const k = b.parentElement.dataset.kind;
+    pick[k] = b.dataset.name; saveFinish(pick); paint(k, b.dataset.name); showPick();
   };
 });
+showPick();
 const url = (window.KIRAN && window.KIRAN.reserveUrl) || '';
 $('#buildBtn').onclick = () => {
   if (!url) { $('#buildNote').textContent = 'Sign-ups are not open yet. Please check back soon.'; return; }
@@ -78,88 +76,77 @@ $('#reserveBtn').onclick = () => {
 
 /* ---------- 3D ---------- */
 const canvas = $('#stage');
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: location.hash === '#shot' }); }
-catch { document.documentElement.classList.add('no3d'); }
-if (renderer) start();
+let studio = null;
+try { studio = makeStudio(canvas); } catch { document.documentElement.classList.add('no3d'); }
+if (studio) start();
 
 function start() {
-  let ratio = Math.min(devicePixelRatio, 2);
-  renderer.setPixelRatio(ratio);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
-  const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
-  scene.environmentIntensity = .55;
-  const camera = new THREE.PerspectiveCamera(26, 1, 3, 90);
-  const key = new THREE.DirectionalLight('#fff1dd', 2.2); key.position.set(5, 11, 7);
-  const rim = new THREE.DirectionalLight('#7db8ff', 1.8); rim.position.set(-8, 5, -6);
-  const rim2 = new THREE.DirectionalLight('#ffb45a', 1.2); rim2.position.set(8, 3, -5);
-  scene.add(key, rim, rim2);
-  // a painted contact shadow: soft, cheap, and it cannot shimmer
-  const c2d = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }), g2d = c2d.getContext('2d');
-  const fall = g2d.createRadialGradient(128, 128, 20, 128, 128, 128);
-  fall.addColorStop(0, 'rgba(0,0,0,.75)'); fall.addColorStop(.55, 'rgba(0,0,0,.4)'); fall.addColorStop(1, 'rgba(0,0,0,0)');
-  g2d.fillStyle = fall; g2d.fillRect(0, 0, 256, 256);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 7.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2d), transparent: true, depthWrite: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; scene.add(floor);
-  const robot = buildRobot(); scene.add(robot.root);
-  paintRim = c => robot.inner.color.set(c);
+  const { scene, camera, floor, renderer } = studio;
+  const robot = buildKiran(); scene.add(robot.root);
+  paint = robot.finish;
 
-  /* one shot per section: camera angle, distance, aim height, where on screen */
-  const sections = $$('[data-shot]');
+  /* one shot per section: angle, what to frame (height y, h tall, w wide) and how far pulled apart */
+  const WHOLE = { y: 2.65, h: 6.0, w: 4.0, ex: 0 };
   const SHOTS = {
-    hero:   { az: -18, el: 8,  d: 17.5, y: 2.9, x: .2,  s: .02, ex: 0, my: 0.21, md: 1.12 },
-    eye:    { az: 8,   el: 3,  d: 11.5, y: 3.6, x: .22, s: 0,   ex: 0, my: 0.19, md: 1.12 },
-    rods:   { az: -36, el: 14, d: 16.5, y: 3.0, x: .2, s: 0,   ex: 0, my: 0.19, md: 1.05 },
-    ears:   { az: 24,  el: 6,  d: 15.5, y: 3.8, x: -.22, s: 0,   ex: 0, my: 0.19, md: 1.1 },
-    senses: { az: 16,  el: 6,  d: 16,   y: 3.2, x: -.21,s: 0,   ex: 0, my: 0.27, md: 1.35 },
-    build:  { az: -30, el: 14, d: 27,   y: 4.6, x: .2,  s: 0,   ex: .35,my: 0.25, md: 1.08 },
-    moods:  { az: 0,   el: 7,  d: 26,   y: 2.9, x: 0,   s: -.01,ex: 0, my: 0.02, md: 0.9 },
-    dance:  { az: 0,   el: 10, d: 18,   y: 3.0, x: .2,  s: 0,   ex: 0, my: 0.19, md: 1.12 },
-    inside: { az: -34, el: 12, d: 41,   y: 7.3, x: .12, s: 0,   ex: 1, my: 0.2, md: 1.12 },
-    finish: { az: 20,  el: 9,  d: 17,   y: 2.9, x: -.2, s: 0,   ex: 0, my: 0.22, md: 1.2 },
-    reserve:{ az: 0,   el: 6,  d: 17,   y: 2.9, x: .22, s: 0,   ex: 0, my: 0.19, md: 1.12 },
+    hero:    { ...WHOLE, az: -18, el: 8 },
+    eye:     { az: 8,   el: 3,  y: 3.45, h: 4.2, w: 4.1, ex: 0 },
+    senses:  { ...WHOLE, az: 16,  el: 6 },
+    rods:    { ...WHOLE, az: -36, el: 16 },
+    ears:    { ...WHOLE, az: 24,  el: 6, y: 3.0, h: 5.8 },
+    moods:   { ...WHOLE, az: 0,   el: 7, h: 6.2, w: 4.6 },
+    dance:   { ...WHOLE, az: 0,   el: 10, h: 6.3, w: 4.8 },
+    inside:  { az: -34, el: 12, y: 6.9, h: 16.2, w: 4.6, ex: 1 },
+    build:   { az: -30, el: 14, y: 4.3, h: 9.8, w: 4.2, ex: .4 },
+    finish:  { ...WHOLE, az: 20,  el: 9 },
+    reserve: { ...WHOLE, az: 0,   el: 6 },
   };
-  let W = 0, H = 0, mobile = false;
-  const resize = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (w === W && h === H) return;          // resizing clears the canvas, so only when it really changed
-    W = w; H = h; mobile = W < 860;
-    renderer.setSize(W, H, false); camera.aspect = W / H;
-  };
-  addEventListener('resize', resize); resize();
+  const sections = $$('[data-shot]').map(el => ({ el, name: el.dataset.shot, copy: [...el.querySelectorAll('.copy')] }));
+  const header = $('header');
+
+  /* the free part of the screen for a section, measured from its own text blocks */
+  function room(sec) {
+    const W = innerWidth, H = innerHeight, top = header.getBoundingClientRect().bottom + 6;
+    if (sec.name === 'moods') {
+      const [head, chips] = sec.copy;
+      const t = head.offsetTop + head.offsetHeight + 4, b = Math.max(t + 150, H - chips.offsetHeight - 40);
+      return { cx: W / 2, cy: (t + b) / 2, rw: W * .94, rh: b - t };
+    }
+    const c = sec.copy[0].getBoundingClientRect();
+    if (c.width > W * .68) {                                  // stacked: robot above the card
+      const b = H - c.height - (W < 860 ? 24 : 40);
+      return { cx: W / 2, cy: (top + b) / 2, rw: W * .94, rh: b - top };
+    }
+    const left = c.left + c.width / 2 < W / 2;                // side by side
+    const l = left ? c.right + 10 : 10, r = left ? W - 10 : c.left - 10;
+    return { cx: (l + r) / 2, cy: (top + H) / 2, rw: r - l, rh: (H - top) * .9 };
+  }
 
   function shotNow() {
     const mid = innerHeight / 2;
-    const c = sections.map(s => { const r = s.getBoundingClientRect(); return { name: s.dataset.shot, c: r.top + r.height / 2, h: r.height }; });
-    let i = 0; while (i < c.length - 1 && c[i + 1].c < mid) i++;
-    const a = c[i], b = c[Math.min(i + 1, c.length - 1)];
-    // hold each shot while its section is on screen, then glide to the next
-    let t = b === a ? 0 : clamp((mid - a.c) / (b.c - a.c), 0, 1);
-    t = smooth(clamp((t - .18) / .64, 0, 1));
-    const A = SHOTS[a.name], B = SHOTS[b.name], o = {};
+    const c = sections.map(s => { const r = s.el.getBoundingClientRect(); return r.top + r.height / 2; });
+    let i = 0; while (i < c.length - 1 && c[i + 1] < mid) i++;
+    const j = Math.min(i + 1, c.length - 1), a = sections[i], b = sections[j];
+    let t = i === j ? 0 : clamp((mid - c[i]) / (c[j] - c[i]), 0, 1);
+    t = smooth(clamp((t - .18) / .64, 0, 1));                 // hold, then glide to the next
+    const A = { ...SHOTS[a.name], ...room(a) }, B = { ...SHOTS[b.name], ...room(b) }, o = {};
     for (const k in A) o[k] = lerp(A[k], B[k], t);
     o.name = t < .5 ? a.name : b.name;
     return o;
   }
 
-  const cur = { ...MOODS.relax, body: 0 };
-  let slow = 0;
-  let shot = null, lastName = '', last = performance.now() / 1000;
-
+  const cur = { ...NEUTRAL, glow: .6 };
+  let shot = null, lastName = '', last = performance.now() / 1000, grab = null;
   addEventListener('pointermove', e => {
     state.px = e.clientX / innerWidth * 2 - 1; state.py = e.clientY / innerHeight * 2 - 1; state.lastMove = performance.now() / 1000;
     if (grab !== null) { state.dragV = (e.clientX - grab) * .35; state.drag += state.dragV; grab = e.clientX; }
   }, { passive: true });
-  let grab = null;
-  addEventListener('pointerdown', e => { if (!e.target.closest('button,a,summary,.card,.copy,header,.solid')) grab = e.clientX; });
+  addEventListener('pointerdown', e => { if (!e.target.closest('button,a,summary,.copy,header,.solid')) grab = e.clientX; });
   addEventListener('pointerup', () => grab = null);
   addEventListener('pointercancel', () => grab = null);
 
   const labels = $$('.tag');
-  const anchors = { head: [0, 13.2, 0], platform: [0, 9.6, 0], drive: [0, 2.7, 0], body: [0, 5.9, 0], base: [0, .25, 0] };
-  const v = new THREE.Vector3();
+  const anchors = { head: [0, 12.7, 0], platform: [0, 9.5, 0], drive: [0, 2.9, 0], body: [0, 5.7, 0], base: [0, .2, 0] };
+  const v = new THREE.Vector3(), level = { right: [1, 1, 1], left: [1, 1, 1] };
 
   function frame(ms) {
     const now = ms / 1000, dt = clamp(now - last, 0, .05); last = now;
@@ -168,11 +155,7 @@ function start() {
     const k = 1 - Math.exp(-dt * 7);
     for (const key in want) if (key !== 'name') shot[key] = lerp(shot[key], want[key], k);
     shot.name = want.name;
-    if (want.name !== lastName) {
-      if (lastName === 'dance') stopDance();
-      lastName = want.name;
-    }
-
+    if (want.name !== lastName) { if (lastName === 'dance') stopDance(); lastName = want.name; }
     /* what the robot is doing */
     let t = { ...MOODS.relax, body: 0 };
     const section = want.name;
@@ -203,31 +186,23 @@ function start() {
     const e = 1 - Math.exp(-dt * (state.dancing ? 12 : 5));
     for (const key in cur) cur[key] = lerp(cur[key], t[key] ?? 0, calm ? 1 : e);
     if (grab === null) { state.dragV *= Math.exp(-dt * 4); state.drag += state.dragV * dt * 8; state.drag *= Math.exp(-dt * .9); }
-    robot.pose({ ...cur, body: cur.body + (section === 'inside' ? 0 : state.drag) }, shot.ex);
-    materials.iris.emissiveIntensity = .7 + .5 * cur.glow;
-
-    /* camera */
-    const narrow = mobile ? clamp(1.05 / camera.aspect, 1, 2.1) : clamp(1.5 / camera.aspect, 1, 1.5);
-    let d = shot.d * narrow * (mobile ? shot.md : 1);
-    const az = THREE.MathUtils.degToRad(shot.az + (section === 'inside' ? state.drag : 0)), el = THREE.MathUtils.degToRad(shot.el);
-    camera.position.set(d * Math.sin(az) * Math.cos(el), shot.y + d * Math.sin(el), d * Math.cos(az) * Math.cos(el));
-    camera.lookAt(0, shot.y, 0);
-    const offX = mobile ? 0 : shot.x * W, offY = mobile ? H * shot.my : shot.s * H;
-    camera.setViewOffset(W, H, -offX, offY, W, H);
-    camera.updateProjectionMatrix();
+    const spin = section === 'inside' ? 0 : state.drag;
+    robot.pose({ ...cur, body: cur.body + spin }, shot.ex);
+    const g = .45 + .55 * cur.glow;
+    level.right.fill(g); level.left.fill(g);
+    robot.lights(level, g, shot.ex);
+    studio.size();
+    studio.frame({ ...shot, az: shot.az + (section === 'inside' ? state.drag : 0) });
     floor.visible = shot.ex < .5;
+    if ($('.solid').getBoundingClientRect().top > 0) studio.render(dt);
+    if (document.body.classList.contains('loading')) document.body.classList.remove('loading');
 
-    // if frames run slow, draw fewer pixels
-    slow = slow * .95 + (dt > .024 ? .05 : 0);
-    if (slow > .5 && ratio > 1) { ratio = Math.max(1, ratio - .25); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); slow = 0; }
-
-    if ($('.solid').getBoundingClientRect().top > 0) renderer.render(scene, camera);
-
-    const show = shot.ex > .85 && !mobile;
+    const show = shot.ex > .85 && studio.W >= 860;
     for (const tag of labels) {
       v.set(...anchors[tag.dataset.at]).project(camera);
       tag.style.opacity = show ? 1 : 0;
-      tag.style.transform = `translate(${(v.x + 1) / 2 * W + Number(tag.dataset.dx || 130)}px, ${(1 - v.y) / 2 * H}px)`;
+      const x = (v.x + 1) / 2 * studio.W + Math.min(Number(tag.dataset.dx || 130), studio.W * .09);
+      tag.style.transform = `translate(${x}px, ${(1 - v.y) / 2 * studio.H}px)`;
     }
   }
   renderer.setAnimationLoop(frame);
