@@ -1,0 +1,12 @@
+{
+  "name": "kiran-site",
+  "private": true,
+  "scripts": {
+    "dev": "esbuild src/main.js --bundle --format=iife --outfile=assets/app.js --sourcemap --watch=forever --serve=127.0.0.1:5173 --servedir=.",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=assets/app.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "0.170.0"
+  }
+}
