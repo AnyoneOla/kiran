@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { buildKiran, makeStudio, NEUTRAL, savedFinish, saveFinish } from './kiran.js';
+import { initDesk } from './desk.js';
 import { MOODS, DANCE, setSound, soundOn, beep, startSong, stopSong, songBeat } from './motion.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -58,6 +59,7 @@ $$('.swatches button').forEach(b => {
   b.onclick = () => {
     const k = b.parentElement.dataset.kind;
     pick[k] = b.dataset.name; saveFinish(pick); paint(k, b.dataset.name); showPick();
+    dispatchEvent(new CustomEvent('kiran-finish', { detail: [k, b.dataset.name] }));
   };
 });
 showPick();
@@ -78,7 +80,8 @@ $('#reserveBtn').onclick = () => {
 const canvas = $('#stage');
 let studio = null;
 try { studio = makeStudio(canvas); } catch { document.documentElement.classList.add('no3d'); }
-if (studio) start();
+if (studio) { start(); initDesk(); }
+else document.getElementById('desk').hidden = true;
 
 function start() {
   const { scene, camera, floor, renderer } = studio;
