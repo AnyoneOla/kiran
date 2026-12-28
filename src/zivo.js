@@ -1,9 +1,9 @@
-// One Kiran for every page: the detailed design model, its movements, lights and studio lighting.
+// One Zivo for every page: the detailed design model, its movements, lights and studio lighting.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const data = window.KIRAN_MODEL;
+const data = window.ZIVO_MODEL;
 export const clips = data.clips;
 export const MM = 1 / 60.29;               // scene units per millimetre
 const D = Math.PI / 180, V = a => new THREE.Vector3(...a), Z = V([0, 0, 1]);
@@ -18,11 +18,11 @@ export const COLOURS = {
 };
 export function savedFinish() {
   const f = { shell: 'Chalk', accent: 'Amber', eye: 'Amber', rim: 'Amber' };
-  try { Object.assign(f, JSON.parse(localStorage.getItem('kiran-finish') || '{}')); } catch {}
+  try { Object.assign(f, JSON.parse(localStorage.getItem('zivo-finish') || '{}')); } catch {}
   for (const k in f) if (!COLOURS[k]?.[f[k]]) f[k] = Object.keys(COLOURS[k] || {})[0];
   return f;
 }
-export const saveFinish = f => { try { localStorage.setItem('kiran-finish', JSON.stringify(f)); } catch {} };
+export const saveFinish = f => { try { localStorage.setItem('zivo-finish', JSON.stringify(f)); } catch {} };
 
 /* ---------- studio: identical renderer, lights and shadow on both pages ---------- */
 export function makeStudio(canvas) {
@@ -67,7 +67,7 @@ export function makeStudio(canvas) {
 }
 
 /* ---------- the robot ---------- */
-export function buildKiran() {
+export function buildZivo() {
   const geos = {};
   for (const [k, s] of Object.entries(data.shapes)) {
     const flat = new THREE.BufferGeometry();

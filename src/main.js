@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildKiran, makeStudio, NEUTRAL, savedFinish, saveFinish } from './kiran.js';
+import { buildZivo, makeStudio, NEUTRAL, savedFinish, saveFinish } from './zivo.js';
 import { initDesk } from './desk.js';
 import { MOODS, DANCE, setSound, soundOn, beep, startSong, stopSong, songBeat } from './motion.js';
 
@@ -37,7 +37,7 @@ function setMood(m) {
 $$('#moods button').forEach(b => b.onclick = () => setMood(b.dataset.mood));
 
 const danceBtn = $('#dance');
-function stopDance() { if (state.dancing) stopSong(); state.dancing = false; danceBtn.textContent = 'Make Kiran dance'; document.body.classList.remove('dancing'); }
+function stopDance() { if (state.dancing) stopSong(); state.dancing = false; danceBtn.textContent = 'Make Zivo dance'; document.body.classList.remove('dancing'); }
 danceBtn.onclick = () => {
   if (state.dancing) return stopDance();
   state.dancing = true; state.step = 0; state.next = 0;
@@ -59,11 +59,11 @@ $$('.swatches button').forEach(b => {
   b.onclick = () => {
     const k = b.parentElement.dataset.kind;
     pick[k] = b.dataset.name; saveFinish(pick); paint(k, b.dataset.name); showPick();
-    dispatchEvent(new CustomEvent('kiran-finish', { detail: [k, b.dataset.name] }));
+    dispatchEvent(new CustomEvent('zivo-finish', { detail: [k, b.dataset.name] }));
   };
 });
 showPick();
-const url = (window.KIRAN && window.KIRAN.reserveUrl) || '';
+const url = (window.ZIVO && window.ZIVO.reserveUrl) || '';
 $('#buildBtn').onclick = () => {
   if (!url) { $('#buildNote').textContent = 'Sign-ups are not open yet. Please check back soon.'; return; }
   const u = new URL(url); u.searchParams.set('interest', 'build'); window.open(u, '_blank', 'noopener');
@@ -85,7 +85,7 @@ else document.getElementById('desk').hidden = true;
 
 function start() {
   const { scene, camera, floor, renderer } = studio;
-  const robot = buildKiran(); scene.add(robot.root);
+  const robot = buildZivo(); scene.add(robot.root);
   paint = robot.finish;
 
   /* one shot per section: angle, what to frame (height y, h tall, w wide) and how far pulled apart */
@@ -209,7 +209,7 @@ function start() {
     }
   }
   renderer.setAnimationLoop(frame);
-  window.kiran = { frame, renderer, scene, camera, ready: true };
+  window.zivo = { frame, renderer, scene, camera, ready: true };
 }
 const word = $('.word');
 const fade = () => word.style.opacity = .045 * Math.max(0, 1 - scrollY / (innerHeight * .6));

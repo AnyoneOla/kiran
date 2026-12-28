@@ -1,5 +1,5 @@
 {
-  "name": "kiran-site",
+  "name": "zivo-site",
   "private": true,
   "scripts": {
     "dev": "esbuild src/main.js --bundle --format=iife --outfile=assets/app.js --sourcemap --watch=forever --serve=127.0.0.1:5173 --servedir=.",

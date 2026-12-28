@@ -1,6 +1,6 @@
-# Kiran website
+# Zivo website
 
-A one-page site with a live 3D model of the Kiran desk robot. No server needed.
+A one-page site with a live 3D model of the Zivo desk robot. No server needed.
 
 ## Look at it
 Run `npm install`, then `npm run dev` and open http://127.0.0.1:5173.
@@ -13,7 +13,7 @@ The dev server rebuilds `assets/app.js` when source files change. To create the 
    ```
    git init -b main
    git add .
-   git commit -m "Kiran website"
+   git commit -m "Zivo website"
    git remote add origin https://github.com/<your-username>/kiran.git
    git push -u origin main
    ```
@@ -27,5 +27,5 @@ Make a Google Form or Tally form and paste its link into `assets/config.js`.
 ## Edit
 - Text: `index.html`
 - Colours and layout: `assets/style.css`
-- Talk to Kiran page: `talk/index.html` and `src/talk.js`; recorded replies are in `talk/voice/`
+- Talk to Zivo page: `talk/index.html` and `src/talk.js`; recorded replies are in `talk/voice/`
 - 3D, camera angles, moods, dance: `src/`, then run `npm install && npm run build`

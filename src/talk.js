@@ -1,20 +1,20 @@
-import {buildKiran,makeStudio,clips as CLIPS,NEUTRAL} from './kiran.js';
+import {buildZivo,makeStudio,clips as CLIPS,NEUTRAL} from './zivo.js';
 
 const $=id=>document.getElementById(id), D=Math.PI/180;
 (async()=>{
 const LINES={
   hi:"Oh! Hi there! *giggles* I'm so happy you came. How are you?",
-  name:"Hmm? My name? I'm Kiran! It means a ray of light.",
+  name:"Hmm? My name? I'm Zivo! It means alive.",
   joke:"Umm… okay, okay. Why did the robot go on holiday? To recharge! *laughs*",
   rough:"Ohh… *sighs* haan, some days are really heavy. I'm right here. Tell me.",
   night:"Mmm… *yawns* Good night. Sleep tight, okay?",
   dance:"Ooh, yay! This one's my favourite! Watch, watch! *giggles*"};
 // when each feeling starts and ends inside a reply (seconds), made together with the recordings
-const CUES={"hi": [[0, 0.42, "surprised"], [0.54, 1.2, "happy"], [1.28, 1.68, "giggle"], [1.86, 3.16, "happy"], [3.41, 4.21, "curious"]], "name": [[0, 0.55, "hmm"], [0.75, 1.46, "curious"], [1.81, 2.59, "proud"], [2.87, 4.68, "proud"]], "joke": [[0, 0.83, "hmm"], [1.05, 2.02, "curious"], [2.37, 4.21, "curious"], [5.01, 5.94, "happy"], [6.06, 7.19, "laugh"]], "rough": [[0, 0.8, "sad"], [1.0, 1.85, "sigh"], [2.2, 3.06, "sad"], [3.21, 5.13, "sad"], [5.73, 6.76, "curious"], [7.16, 7.99, "curious"]], "night": [[0, 0.75, "sleepy"], [1.0, 2.6, "yawn"], [2.95, 4.05, "sleepy"], [4.5, 6.09, "sleepy"]], "dance": [[0, 0.47, "surprised"], [0.55, 1.02, "happy"], [1.17, 2.37, "happy"], [2.52, 3.4, "surprised"], [3.45, 3.84, "giggle"]]};
+const CUES={"hi": [[0, 0.42, "surprised"], [0.54, 1.2, "happy"], [1.28, 1.68, "giggle"], [1.86, 3.16, "happy"], [3.41, 4.21, "curious"]], "name": [[0, 0.55, "hmm"], [0.75, 1.46, "curious"], [1.81, 2.63, "proud"], [2.91, 4.49, "proud"]], "joke": [[0, 0.83, "hmm"], [1.05, 2.02, "curious"], [2.37, 4.21, "curious"], [5.01, 5.94, "happy"], [6.06, 7.19, "laugh"]], "rough": [[0, 0.8, "sad"], [1.0, 1.85, "sigh"], [2.2, 3.06, "sad"], [3.21, 5.13, "sad"], [5.73, 6.76, "curious"], [7.16, 7.99, "curious"]], "night": [[0, 0.75, "sleepy"], [1.0, 2.6, "yawn"], [2.95, 4.05, "sleepy"], [4.5, 6.09, "sleepy"]], "dance": [[0, 0.47, "surprised"], [0.55, 1.02, "happy"], [1.17, 2.37, "happy"], [2.52, 3.4, "surprised"], [3.45, 3.84, "giggle"]]};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- the same studio and robot as the main page ---------- */
-const studio=makeStudio($('c')), robot=buildKiran();
+const studio=makeStudio($('c')), robot=buildZivo();
 studio.scene.add(robot.root);
 const view={yaw:18,pitch:9};
 let drag=null;
@@ -24,7 +24,7 @@ $('c').addEventListener('pointermove',e=>{if(!drag)return;
   view.yaw=Math.max(-150,Math.min(150,view.yaw+(drag[0]-e.clientX)*.35));
   view.pitch=Math.max(1,Math.min(35,view.pitch+(e.clientY-drag[1])*.2));
   drag=[e.clientX,e.clientY]});
-/* fit Kiran into whatever space the heading and buttons leave */
+/* fit Zivo into whatever space the heading and buttons leave */
 function room(){
   const W=innerWidth,H=innerHeight,head=document.querySelector('header').getBoundingClientRect(),foot=document.querySelector('footer').getBoundingClientRect();
   if(W>H*1.25&&H<560){const r=foot.left-8;return {cx:r/2,cy:(head.bottom+H)/2,rw:r,rh:H-head.bottom}}
@@ -77,9 +77,9 @@ async function play(id,button){
   stop();wake();const me=run;button.classList.add('on');
   try{
     const voice=await load(id), beat=id==='dance'?await load('beat'):null;if(me!==run)return;
-    phase='listen';$('state').textContent='Kiran is listening';chirp([660,990]);mood('listen',.6);await wait(1.1,me);
-    phase='think';$('state').textContent='Kiran is thinking';chirp([520]);mood('think',.7);await wait(1.1,me);
-    phase='speak';$('state').textContent='Kiran is talking';if(captions)$('caption').textContent=LINES[id];
+    phase='listen';$('state').textContent='Zivo is listening';chirp([660,990]);mood('listen',.6);await wait(1.1,me);
+    phase='think';$('state').textContent='Zivo is thinking';chirp([520]);mood('think',.7);await wait(1.1,me);
+    phase='speak';$('state').textContent='Zivo is talking';if(captions)$('caption').textContent=LINES[id];
     $('caption').dataset.text=LINES[id];start(voice,true);
     act={list:CUES[id],t0:ac.currentTime,at:-1,fx:null};
     await wait(voice.duration+.15,me);act=null;
@@ -88,14 +88,14 @@ async function play(id,button){
       await wait(beat.duration-.4,me);danceAt=0;
     }
     phase='after';$('state').textContent='';await wait(1.6,me);
-    phase='idle';mood('neutral',1);$('caption').textContent='';button.classList.remove('on');$('state').textContent='Tap something to say to Kiran';
+    phase='idle';mood('neutral',1);$('caption').textContent='';button.classList.remove('on');$('state').textContent='Tap something to say to Zivo';
   }catch(e){if(e){$('state').textContent="The sound didn't start. Tap the button again.";button.classList.remove('on');phase='idle';mood('neutral',1)}}
 }
 let captions=false;
 $('cc').onclick=()=>{captions=!captions;$('cc').setAttribute('aria-pressed',captions);$('caption').textContent=captions&&phase==='speak'?$('caption').dataset.text:''};
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(out)out.gain.value=muted?0:1};
 document.querySelectorAll('nav button').forEach(b=>{b.disabled=false;b.onclick=()=>play(b.dataset.id,b)});
-$('state').textContent='Tap something to say to Kiran';
+$('state').textContent='Tap something to say to Zivo';
 
 /* ---------- laughs, sighs, yawns: small movements on top of the mood ---------- */
 const FEELINGS=['happy','curious','proud','sad','sleepy','surprised'];
@@ -153,5 +153,5 @@ function frame(){
   studio.render(dt);
 }
 studio.renderer.setAnimationLoop(frame);
-window.kiranReady=true;
+window.zivoReady=true;
 })();

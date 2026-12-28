@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Talk to Kiran</title>
-<meta name="description" content="Meet Kiran in 3D. Tap a line and watch it listen, think and answer aloud.">
+<title>Talk to Zivo</title>
+<meta name="description" content="Meet Zivo in 3D. Tap a line and watch it listen, think and answer aloud.">
 <style>
-/* one committed world: a desk at dusk, so Kiran's amber lights read */
+/* one committed world: a desk at dusk, so Zivo's amber lights read */
 :root{--sky:#2a3446;--deep:#111216;--ink:#f4efe6;--soft:#b9c0cc;--amber:#ffb84d;--line:rgba(244,239,230,.2);--font:Instr,system-ui,sans-serif;color-scheme:dark}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:radial-gradient(120% 90% at 50% 38%,var(--sky),var(--deep) 75%);color:var(--ink);font-family:var(--font)}
@@ -42,15 +42,15 @@ nav button.on{background:var(--amber);border-color:var(--amber);color:#231a08}
 @media (max-height:620px){header p:not(:first-child){display:none}nav button{padding:7px 8px;font-size:12px}footer{gap:6px}#caption{font-size:13px}}
 @media (orientation:landscape) and (max-height:560px){footer{left:auto;width:min(46%,380px);top:64px;justify-content:center}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}header p:not(:first-child){display:none}}
 </style>
-<canvas id="c" aria-label="3D view of Kiran. Drag to look around."></canvas>
+<canvas id="c" aria-label="3D view of Zivo. Drag to look around."></canvas>
 <header>
-  <div><p style="pointer-events:auto"><a href="../" style="color:var(--amber);text-decoration:none">← Back to Kiran</a></p><h1>Talk to Kiran</h1><p>Tap a line and watch Kiran listen, think and answer. A preview with recorded replies.</p></div>
+  <div><p style="pointer-events:auto"><a href="../" style="color:var(--amber);text-decoration:none">← Back to Zivo</a></p><h1>Talk to Zivo</h1><p>Tap a line and watch Zivo listen, think and answer. A preview with recorded replies.</p></div>
   <div class="tools"><button id="cc" aria-pressed="false">Captions</button><button id="mute" aria-pressed="false">Mute</button><a href="../#reserve">Reserve</a></div>
 </header>
 <footer>
   <p id="caption" aria-live="polite"></p>
-  <p id="state">Loading Kiran…</p>
-  <nav id="says" aria-label="Say something to Kiran">
+  <p id="state">Loading Zivo…</p>
+  <nav id="says" aria-label="Say something to Zivo">
     <button data-id="hi" disabled>Hi, how are you?</button>
     <button data-id="name" disabled>What's your name?</button>
     <button data-id="joke" disabled>Tell me a joke</button>

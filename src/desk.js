@@ -1,12 +1,12 @@
-// "On your desk": a ray-traced picture of a workspace with the live Kiran standing in it.
+// "On your desk": a ray-traced picture of a workspace with the live Zivo standing in it.
 // The camera here matches the one used to render the pictures, so the robot sits exactly on the desk.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildKiran, NEUTRAL } from './kiran.js';
+import { buildZivo, NEUTRAL } from './zivo.js';
 
 const VIEWS = {
-  wide: { t: [0, 3.3, -.6], d: 28, el: 15, fov: 28, kiran: [4.0, .06, 1.2], turn: -.27 },
-  tall: { t: [0, 4.3, -.4], d: 33, el: 19, fov: 28, kiran: [2.4, .06, 1.2], turn: -.1 },
+  wide: { t: [0, 3.3, -.6], d: 28, el: 15, fov: 28, zivo: [4.0, .06, 1.2], turn: -.27 },
+  tall: { t: [0, 4.3, -.4], d: 33, el: 19, fov: 28, zivo: [2.4, .06, 1.2], turn: -.1 },
 };
 
 export function initDesk() {
@@ -41,8 +41,8 @@ function live(canvas, viewNow, timeNow) {
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
   const camera = new THREE.PerspectiveCamera(28, 1.6, 1, 200);
-  const robot = buildKiran(), spot = new THREE.Group(); spot.add(robot.root); scene.add(spot);
-  addEventListener('kiran-finish', e => robot.finish(...e.detail));
+  const robot = buildZivo(), spot = new THREE.Group(); spot.add(robot.root); scene.add(spot);
+  addEventListener('zivo-finish', e => robot.finish(...e.detail));
 
   const light = (color, x, y, z) => { const l = new THREE.DirectionalLight(color, 1); l.position.set(x, y, z); scene.add(l); return l; };
   const key = light('#ffedd2', -14, 17, 11), fill = light('#cfe0ff', -16, 5, 4), back = light('#ffffff', 8, 6, -6);
@@ -66,7 +66,7 @@ function live(canvas, viewNow, timeNow) {
     const view = viewNow(), el = view.el * Math.PI / 180, [tx, ty, tz] = view.t;
     camera.fov = view.fov; camera.aspect = W / H;
     camera.position.set(tx, ty + view.d * Math.sin(el), tz + view.d * Math.cos(el)); camera.lookAt(tx, ty, tz); camera.updateProjectionMatrix();
-    spot.position.set(...view.kiran); spot.rotation.y = view.turn;
+    spot.position.set(...view.zivo); spot.rotation.y = view.turn;
 
     const want = TIMES[timeNow()], k = 1 - Math.exp(-dt * 3), c = colours[timeNow()];
     for (const n of ['key', 'fill', 'back', 'env', 'exp']) now[n] += (want[n] - now[n]) * k;
@@ -91,5 +91,5 @@ function live(canvas, viewNow, timeNow) {
     renderer.render(scene, camera);
   }
   new IntersectionObserver(es => renderer.setAnimationLoop(es[es.length - 1].isIntersecting ? draw : null)).observe(canvas);
-  window.kiranDesk = { draw, renderer };
+  window.zivoDesk = { draw, renderer };
 }
