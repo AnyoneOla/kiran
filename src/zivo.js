@@ -10,14 +10,15 @@ const D = Math.PI / 180, V = a => new THREE.Vector3(...a), Z = V([0, 0, 1]);
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
 
 export const NEUTRAL = { pitch: 3, roll: -4, yaw: 0, lift: 0, body: 0, antr: 14, antl: 26 };
+// Shell shades follow what desk devices are sold in; lights keep to the three calm tones people expect.
 export const COLOURS = {
-  shell: { Chalk: '#efebe4', Clay: '#c4674a', Sage: '#8ea391', Cobalt: '#3556a8', Graphite: '#4a4e57' },
-  accent: { Amber: '#e9a13b', Coral: '#ff5a48', Mint: '#3fe0a5', Sky: '#3bbcff', Violet: '#9b6bff' },
-  eye: { Amber: '#e9a13b', Coral: '#ff5a48', Mint: '#3fe0a5', Sky: '#3bbcff', Violet: '#9b6bff', White: '#f4f1ff' },
-  rim: { Amber: '#e9a13b', Coral: '#ff5a48', Mint: '#3fe0a5', Sky: '#3bbcff', Violet: '#9b6bff', White: '#f4f1ff' },
+  shell: { 'Chalk': '#ece8e1', 'Graphite': '#43464c', 'Sage': '#97a995', 'Coral': '#cc6b57' },
+  accent: { 'Brass': '#c59a5c', 'Silver': '#b4b8be', 'Graphite': '#3b3e44' },
+  eye: { 'Amber': '#f0a640', 'Warm white': '#ffe2b8', 'Ice blue': '#82c8ff' },
+  rim: { 'Amber': '#f0a640', 'Warm white': '#ffe2b8', 'Ice blue': '#82c8ff' },
 };
 export function savedFinish() {
-  const f = { shell: 'Chalk', accent: 'Amber', eye: 'Amber', rim: 'Amber' };
+  const f = { shell: 'Chalk', accent: 'Brass', eye: 'Amber', rim: 'Amber' };
   try { Object.assign(f, JSON.parse(localStorage.getItem('zivo-finish') || '{}')); } catch {}
   for (const k in f) if (!COLOURS[k]?.[f[k]]) f[k] = Object.keys(COLOURS[k] || {})[0];
   return f;
